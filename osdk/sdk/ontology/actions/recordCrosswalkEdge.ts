@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace verifyStatuteProvision {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentId: {
-      displayName: 'AssessmentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    complianceObligation: {
-      displayName: 'ComplianceObligation';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,6 +28,12 @@ export namespace verifyStatuteProvision {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,20 +53,32 @@ export namespace verifyStatuteProvision {
       nullable: false;
       type: 'string';
     };
-    provisionId: {
-      displayName: 'ProvisionId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sectionNumber: {
-      displayName: 'SectionNumber';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sourceAct: {
-      displayName: 'SourceAct';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,23 +95,19 @@ export namespace verifyStatuteProvision {
       nullable: false;
       type: 'string';
     };
-    verifiedAgainstPrimaryText: {
-      displayName: 'VerifiedAgainstPrimaryText';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Marks a statute provision as curl-verified against the current primary legal text for the Kingdom of Bhutan.
+   * Record a verified crosswalk edge from ISO3166-BTN.
    */
   export interface Params {
-    readonly assessmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly complianceObligation: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,84 +115,88 @@ export namespace verifyStatuteProvision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly provisionId: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly sectionNumber: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceAct: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAgainstPrimaryText?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a statute provision as curl-verified against the current primary legal text for the Kingdom of Bhutan.
+     * Record a verified crosswalk edge from ISO3166-BTN.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: verifyStatuteProvision.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<verifyStatuteProvision.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Marks a statute provision as curl-verified against the current primary legal text for the Kingdom of Bhutan.
+ * Record a verified crosswalk edge from ISO3166-BTN.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assessmentId]
- * @param {ActionParam.PrimitiveType<"string">} complianceObligation
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} provisionId
- * @param {ActionParam.PrimitiveType<"string">} sectionNumber
- * @param {ActionParam.PrimitiveType<"string">} sourceAct
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [verifiedAgainstPrimaryText]
  */
-export interface verifyStatuteProvision extends ActionDefinition<verifyStatuteProvision.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'verifyStatuteProvision';
-    description: 'Marks a statute provision as curl-verified against the current primary legal text for the Kingdom of Bhutan.';
-    displayName: 'Verify Statute Provision';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-BTN.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      StatuteProvision: {
+      Iso3166BtnCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: verifyStatuteProvision.ParamsDefinition;
-    rid: 'ri.action.verify-statute-provision';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'verify-statute-provision';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: verifyStatuteProvision.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'verifyStatuteProvision';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'verify-statute-provision';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const verifyStatuteProvision: verifyStatuteProvision = {
-  apiName: 'verifyStatuteProvision',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'verify-statute-provision',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

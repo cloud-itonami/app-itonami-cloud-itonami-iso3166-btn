@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
+import type { Iso3166BtnSchemeEntry } from './Iso3166BtnSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteProvision {
+export namespace Iso3166BtnReceipt {
   export type PropertyKeys =
-    | 'assessmentId'
-    | 'complianceObligation'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'provisionId'
-    | 'sectionNumber'
-    | 'sourceAct'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedAgainstPrimaryText';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly jurisdictionAssessment: $SingleLinkAccessor<JurisdictionAssessment>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166BtnSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComplianceObligation'
-     */
-    readonly complianceObligation: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +70,39 @@ export namespace StatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provisionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectionNumber'
+     *   display name: 'ReceiptId'
      */
-    readonly sectionNumber: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceAct'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceAct: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace StatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedAgainstPrimaryText'
+     *   display name: 'VerifiedAt'
      */
-    readonly verifiedAgainstPrimaryText: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteProvision, StatuteProvision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BtnReceipt, Iso3166BtnReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteProvision.Props = keyof StatuteProvision.Props,
-  > = $Osdk.Instance<StatuteProvision, OPTIONS, K>;
+    K extends keyof Iso3166BtnReceipt.Props = keyof Iso3166BtnReceipt.Props,
+  > = $Osdk.Instance<Iso3166BtnReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteProvision.Props = keyof StatuteProvision.Props,
+    K extends keyof Iso3166BtnReceipt.Props = keyof Iso3166BtnReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteProvision extends $ObjectTypeDefinition {
+export interface Iso3166BtnReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteProvision';
-  primaryKeyApiName: 'provisionId';
+  apiName: 'Iso3166BtnReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteProvision.ObjectSet;
-    props: StatuteProvision.Props;
-    linksType: StatuteProvision.Links;
-    strictProps: StatuteProvision.StrictProps;
-    requiredProps: 'provisionId';
-    apiName: 'StatuteProvision';
-    description: "A single provision from Bhutan's primary legal texts (Procurement Act, Companies Act, FDI Rules) cataloged in the marketentry.facts module.";
-    displayName: 'Statute Provision';
+    objectSet: Iso3166BtnReceipt.ObjectSet;
+    props: Iso3166BtnReceipt.Props;
+    linksType: Iso3166BtnReceipt.Links;
+    strictProps: Iso3166BtnReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166BtnReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-BTN.';
+    displayName: 'ISO3166-BTN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jurisdictionAssessment: $ObjectMetadata.Link<JurisdictionAssessment, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166BtnSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provisionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComplianceObligation'
-       */
-      complianceObligation: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +205,39 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionId'
+       *   display name: 'OntologyVerificationState'
        */
-      provisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectionNumber'
+       *   display name: 'ReceiptId'
        */
-      sectionNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceAct'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceAct: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedAgainstPrimaryText'
+       *   display name: 'VerifiedAt'
        */
-      verifiedAgainstPrimaryText: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteProvision';
+    rid: 'ri.Iso3166BtnReceipt';
     status: 'ACTIVE';
-    titleProperty: 'provisionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteProvision = {
+export const Iso3166BtnReceipt = {
   type: 'object',
-  apiName: 'StatuteProvision',
+  apiName: 'Iso3166BtnReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provisionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteProvision',
+    rid: 'ri.Iso3166BtnReceipt',
   },
-} satisfies StatuteProvision & { internalDoNotUseMetadata: { rid: string } } as StatuteProvision;
+} satisfies Iso3166BtnReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166BtnReceipt;
